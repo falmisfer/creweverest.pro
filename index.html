@@ -110,8 +110,15 @@ html[dir="rtl"] .hero h1{font-family:"IBM Plex Sans Arabic",sans-serif;font-weig
   text-shadow:0 1px 3px rgba(0,0,0,.92),0 2px 18px rgba(0,0,0,.9),0 0 40px rgba(0,0,0,.6);
 }
 html[dir="rtl"] .doors-head h2{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:700;letter-spacing:0;text-transform:none}
+/* a line in the logo's own ice-blue under the heading, fading at both ends */
+.doors-head h2::after{
+  content:"";display:block;height:3px;border-radius:999px;
+  width:clamp(130px,34vw,210px);margin:14px auto 0;
+  background:linear-gradient(90deg,transparent,var(--ice) 22%,var(--ice) 78%,transparent);
+  filter:drop-shadow(0 0 7px rgba(63,199,234,.65));
+}
 .doors-head p{
-  margin-top:6px;color:rgba(244,248,251,.97);font-size:.98rem;font-weight:600;
+  margin-top:12px;color:rgba(244,248,251,.97);font-size:.98rem;font-weight:600;
   text-shadow:0 1px 3px rgba(0,0,0,.92),0 2px 16px rgba(0,0,0,.88),0 0 38px rgba(0,0,0,.6);
 }
 
