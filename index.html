@@ -121,7 +121,7 @@ dialog .close{position:absolute;top:8px;right:12px;background:none;border:0;colo
 <script>
 const dlg=document.getElementById('contactDialog');
 const aboutDlg=document.getElementById('aboutDialog');
-document.getElementById('aboutBtn').addEventListener('click',()=>{aboutDlg.scrollTop=0;aboutDlg.showModal()});
+document.getElementById('aboutBtn').addEventListener('click',()=>{aboutDlg.scrollTop=0;aboutDlg.showModal();aboutDlg.scrollTop=0});
 document.getElementById('aboutClose').addEventListener('click',()=>aboutDlg.close());
 aboutDlg.addEventListener('click',e=>{if(e.target===aboutDlg)aboutDlg.close()});
 document.querySelectorAll('.about-contact-btn').forEach(btn=>btn.addEventListener('click',()=>{aboutDlg.close();dlg.showModal()}));
