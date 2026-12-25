@@ -53,9 +53,9 @@ dialog .close{position:absolute;top:8px;right:12px;background:none;border:0;colo
 <button type="button" class="close" id="contactClose" aria-label="Close">×</button>
 <h2 id="contactTitle">Contact Us</h2>
 <p>Get in touch with the CrewEverest team:</p>
-<a class="email" href="mailto:farah@creweverest.pro">farah@creweverest.pro</a>
+<a class="email" href="mailto:sales@creweverest.pro">sales@creweverest.pro</a>
 <div class="row">
-<a class="btn" href="mailto:farah@creweverest.pro?subject=CrewEverest%20Inquiry">Send Email</a>
+<a class="btn" href="mailto:sales@creweverest.pro?subject=CrewEverest%20Inquiry">Send Email</a>
 <button type="button" class="btn ghost" id="copyEmail">Copy Email</button>
 </div>
 </dialog>
@@ -64,7 +64,7 @@ const dlg=document.getElementById('contactDialog');
 document.getElementById('contactBtn').addEventListener('click',()=>dlg.showModal());
 document.getElementById('contactClose').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-document.getElementById('copyEmail').addEventListener('click',async e=>{try{await navigator.clipboard.writeText('farah@creweverest.pro');e.target.textContent='Copied ✓'}catch(_){e.target.textContent='farah@creweverest.pro'}});
+document.getElementById('copyEmail').addEventListener('click',async e=>{try{await navigator.clipboard.writeText('sales@creweverest.pro');e.target.textContent='Copied ✓'}catch(_){e.target.textContent='sales@creweverest.pro'}});
 </script>
 </body>
 </html>
