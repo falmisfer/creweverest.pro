@@ -103,15 +103,17 @@ nav a:hover,nav button:hover{color:var(--ice)}
 .hero h1{
   font-family:"Marcellus",serif;font-weight:400;
   font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:1.1;letter-spacing:.015em;
-  text-shadow:0 2px 34px rgba(0,0,0,.95),0 1px 10px rgba(0,0,0,.95);
+  /* warm milky cream — reads against the cool snow where pure white melts in */
+  color:#fff0d0;
+  text-shadow:0 1px 2px rgba(24,14,0,.9),0 2px 34px rgba(0,0,0,.95),0 1px 10px rgba(0,0,0,.95);
 }
 .hero h1 .line{display:block}
 .hero h1 .accent{color:#8fecff;text-shadow:0 2px 6px rgba(0,10,20,.98),0 0 22px rgba(0,24,44,.95),0 0 52px rgba(0,24,44,.75)}
 html[dir="rtl"] .hero h1{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:700;line-height:1.35}
 .hero p{
   margin:9px auto 0;max-width:640px;font-size:clamp(.98rem,1.4vw,1.06rem);line-height:1.5;
-  color:rgba(244,248,251,.97);font-weight:600;
-  text-shadow:0 1px 3px rgba(0,0,0,.92),0 2px 18px rgba(0,0,0,.88),0 0 44px rgba(0,0,0,.62);
+  color:#fff0d0;font-weight:600;
+  text-shadow:0 1px 2px rgba(24,14,0,.9),0 1px 3px rgba(0,0,0,.92),0 2px 18px rgba(0,0,0,.88),0 0 44px rgba(0,0,0,.62);
 }
 
 /* doors heading with a plain instruction */
@@ -119,7 +121,8 @@ html[dir="rtl"] .hero h1{font-family:"IBM Plex Sans Arabic",sans-serif;font-weig
 .doors-head h2{
   font-family:"Marcellus",serif;font-weight:400;font-size:clamp(1.25rem,2.6vw,1.6rem);
   letter-spacing:.14em;text-transform:uppercase;
-  text-shadow:0 1px 3px rgba(0,0,0,.92),0 2px 18px rgba(0,0,0,.9),0 0 40px rgba(0,0,0,.6);
+  color:#fff0d0;
+  text-shadow:0 1px 2px rgba(24,14,0,.9),0 1px 3px rgba(0,0,0,.92),0 2px 18px rgba(0,0,0,.9),0 0 40px rgba(0,0,0,.6);
 }
 html[dir="rtl"] .doors-head h2{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:700;letter-spacing:0;text-transform:none}
 /* a line in the logo's own ice-blue under the heading, fading at both ends */
@@ -130,8 +133,8 @@ html[dir="rtl"] .doors-head h2{font-family:"IBM Plex Sans Arabic",sans-serif;fon
   filter:drop-shadow(0 0 7px rgba(63,199,234,.65));
 }
 .doors-head p{
-  margin-top:8px;color:rgba(244,248,251,.97);font-size:.98rem;font-weight:600;
-  text-shadow:0 1px 3px rgba(0,0,0,.92),0 2px 16px rgba(0,0,0,.88),0 0 38px rgba(0,0,0,.6);
+  margin-top:8px;color:#fff0d0;font-size:.98rem;font-weight:600;
+  text-shadow:0 1px 2px rgba(24,14,0,.9),0 1px 3px rgba(0,0,0,.92),0 2px 16px rgba(0,0,0,.88),0 0 38px rgba(0,0,0,.6);
 }
 
 .path-jump{display:none}
@@ -932,6 +935,58 @@ function clearSpotlight() {
   doors.forEach(function (door) { door.classList.remove("front"); });
   litContour(null);
 }
+/* Farhan's answer to a short screen: rest the mouse on a door and the
+   page itself glides down just enough to show that door whole. It fires
+   once — sliding the mouse between doors never scrolls again — and it
+   re-arms only after the visitor returns to the very top. On touch, the
+   first tap on a cut-off door reveals it; the next tap enters. */
+var doorRevealDone = false;
+var doorRevealTimer = null;
+var doorRevealUntil = 0;
+var touchDoor = null;
+function doorRevealTarget(door) {
+  var rect = door.getBoundingClientRect();
+  var header = document.querySelector("header");
+  var headerH = header ? header.offsetHeight : 0;
+  /* minimal downward scroll that clears the door's bottom edge… */
+  var bottomTarget = window.scrollY + rect.bottom + 36 - window.innerHeight;
+  /* …but never so far that the door's arch slides under the top bar
+     (a door taller than the screen aligns its top instead) */
+  var topLimit = window.scrollY + rect.top - headerH - 14;
+  return Math.min(bottomTarget, topLimit);
+}
+function revealDoor(door) {
+  if (currentView !== "choose" || doorRevealDone) return false;
+  var target = doorRevealTarget(door);
+  if (target <= window.scrollY + 8) return false; /* already whole: stay put */
+  doorRevealDone = true;
+  doorRevealUntil = Date.now() + 1000;
+  window.scrollTo({ top: target, behavior: reduceMotion ? "auto" : "smooth" });
+  return true;
+}
+function scheduleDoorReveal(door) {
+  /* a brief dwell, so merely passing the mouse over the doors on the
+     way elsewhere does not move the page */
+  if (doorRevealDone || doorRevealTimer) return;
+  doorRevealTimer = setTimeout(function () {
+    doorRevealTimer = null;
+    revealDoor(door);
+  }, 260);
+}
+function cancelDoorReveal() {
+  if (doorRevealTimer) { clearTimeout(doorRevealTimer); doorRevealTimer = null; }
+}
+/* the visitor taking over the scroll cancels a pending reveal */
+window.addEventListener("wheel", cancelDoorReveal, { passive: true });
+window.addEventListener("scroll", function () {
+  if (window.scrollY <= 24 && Date.now() > doorRevealUntil) doorRevealDone = false;
+}, { passive: true });
+document.addEventListener("pointerdown", function (e) {
+  if (e.pointerType === "touch" && !doorsWrap.contains(e.target)) {
+    clearSpotlight();
+    touchDoor = null;
+  }
+});
 function renderDoorCtas() {
   doors.forEach(function (door) {
     var name = door.id.replace("door-", "");
@@ -947,6 +1002,7 @@ function renderLocked() {
 /* entering a door: only this role's door remains, phrase and teaser shown,
    the four benefits and the journey locked behind registration */
 function enterRole(name) {
+  cancelDoorReveal();
   currentDoor = name;
   currentView = "role";
   document.body.setAttribute("data-view", "role");
@@ -968,6 +1024,8 @@ function enterRole(name) {
 }
 /* before registering, you may go back and choose another door */
 function showChoose() {
+  cancelDoorReveal();
+  doorRevealDone = false; /* choosing again: the reveal may help again */
   currentView = "choose";
   currentDoor = null;
   document.body.setAttribute("data-view", "choose");
@@ -1003,11 +1061,32 @@ function lockRole() {
 doors.forEach(function (door) {
   var name = door.id.replace("door-", "");
   door.addEventListener("pointerenter", function (e) {
-    if (e.pointerType === "mouse" || e.pointerType === "pen") setSpotlight(name);
+    if (e.pointerType === "mouse" || e.pointerType === "pen") {
+      setSpotlight(name);
+      scheduleDoorReveal(door);
+    }
   });
+  door.addEventListener("pointerdown", function (e) {
+    if (e.pointerType === "touch") {
+      setSpotlight(name);
+      touchDoor = {
+        name: name,
+        time: Date.now(),
+        cutOff: doorRevealTarget(door) > window.scrollY + 24
+      };
+    }
+  });
+  door.addEventListener("pointercancel", function () { touchDoor = null; });
   door.addEventListener("focusin", function () { setSpotlight(name); });
   door.addEventListener("click", function (e) {
-    if (currentView === "choose" && !e.target.closest("a,button")) enterRole(name);
+    if (currentView !== "choose" || e.target.closest("a,button")) return;
+    var touch = touchDoor;
+    touchDoor = null;
+    /* first tap on a cut-off door only reveals it whole; the next tap —
+       or a tap on a door already fully visible — enters as before */
+    if (touch && touch.name === name && touch.cutOff &&
+        Date.now() - touch.time < 800 && revealDoor(door)) return;
+    enterRole(name);
   });
   door.querySelector(".door-cta").addEventListener("click", function (e) {
     if (currentView === "choose") { e.preventDefault(); enterRole(name); }
@@ -1015,7 +1094,10 @@ doors.forEach(function (door) {
   });
 });
 doorsWrap.addEventListener("pointerleave", function (e) {
-  if (e.pointerType === "mouse" || e.pointerType === "pen") clearSpotlight();
+  if (e.pointerType === "mouse" || e.pointerType === "pen") {
+    cancelDoorReveal();
+    clearSpotlight();
+  }
 });
 doorsWrap.addEventListener("focusout", function (e) {
   if (e.relatedTarget && !doorsWrap.contains(e.relatedTarget)) clearSpotlight();
