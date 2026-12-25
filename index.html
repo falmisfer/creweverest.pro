@@ -11,14 +11,14 @@
 html,body{height:100%}
 body{margin:0;overflow:hidden;background:#07182e;color:#fff;font-family:Arial,Helvetica,sans-serif}
 #flag{position:fixed;inset:0;width:100%;height:100%;display:block}
-.shade{position:fixed;inset:0;background:linear-gradient(180deg,rgba(3,17,34,.42),rgba(3,17,34,.18) 42%,rgba(3,17,34,.58));pointer-events:none}
-header{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px clamp(20px,4vw,54px)}
-.brand{display:inline-flex;background:rgba(255,255,255,.92);border-radius:14px;padding:7px 14px;box-shadow:0 10px 32px rgba(0,0,0,.28)}
-.brand img{height:44px;width:auto;display:block}
+.shade{position:fixed;inset:0;background:linear-gradient(180deg,rgba(3,17,34,.34),rgba(3,17,34,.12) 42%,rgba(3,17,34,.52));pointer-events:none}
+header{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px clamp(20px,4vw,54px)}
+.brand{display:inline-flex;background:transparent}
+.brand img{height:56px;width:auto;display:block;background:transparent}
 nav{display:flex;gap:clamp(16px,3vw,38px);font-weight:700}
 nav a{color:#fff;text-decoration:none;text-shadow:0 2px 12px rgba(0,0,0,.55)}
 nav a:hover{text-decoration:underline}
-main{position:relative;z-index:2;min-height:calc(100vh - 150px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+main{position:relative;z-index:2;min-height:calc(100vh - 160px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
 h1{margin:0 0 26px;font-size:clamp(42px,8vw,86px);letter-spacing:.04em;text-transform:uppercase;text-shadow:0 6px 34px rgba(0,0,0,.55)}
 form{width:min(380px,92vw);display:grid;gap:14px;padding:26px;border:1px solid rgba(255,255,255,.38);border-radius:22px;background:rgba(4,25,48,.56);backdrop-filter:blur(14px);box-shadow:0 24px 70px rgba(0,0,0,.38)}
 label{text-align:left;font-size:14px;font-weight:700}
@@ -27,7 +27,7 @@ input:focus{border-color:#38bdf8;box-shadow:0 0 0 4px rgba(56,189,248,.35)}
 button{padding:14px 18px;border:0;border-radius:12px;background:linear-gradient(90deg,#0284c7,#2563eb);color:#fff;font-size:17px;font-weight:800;cursor:pointer}
 button:hover{filter:brightness(1.1)}
 footer{position:relative;z-index:3;text-align:center;padding:0 20px 22px;font-size:15px;text-shadow:0 2px 12px rgba(0,0,0,.65)}
-@media(max-width:560px){header{align-items:flex-start}.brand img{height:34px}nav{font-size:14px;padding-top:12px}}
+@media(max-width:560px){header{align-items:flex-start}.brand img{height:40px}nav{font-size:14px;padding-top:12px}}
 </style>
 </head>
 <body>
@@ -53,10 +53,12 @@ function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHe
 addEventListener('resize',resize);resize();
 function draw(t){
 const w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);
-const g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,'#0b3b73');g.addColorStop(.55,'#dbeafe');g.addColorStop(1,'#082f5f');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+const g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,'#0a2e57');g.addColorStop(.55,'#0d4a7a');g.addColorStop(1,'#04182f');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
 if(img.complete&&img.naturalWidth){
 const scale=Math.max(w/img.naturalWidth,h/img.naturalHeight)*1.08,dw=img.naturalWidth*scale,dh=img.naturalHeight*scale,ox=(w-dw)/2,oy=(h-dh)/2,strip=Math.max(3,Math.round(5*devicePixelRatio));
-for(let x=0;x<dw;x+=strip){const p=x/dw,wave=Math.sin(p*7-t/620)*18*devicePixelRatio*Math.sin(p*Math.PI),light=Math.sin(p*7-t/620+1.1)*.16;ctx.drawImage(img,x/scale,0,strip/scale,img.naturalHeight,ox+x,oy+wave,strip+1,dh);ctx.fillStyle=light>0?'rgba(255,255,255,'+light+')':'rgba(0,20,50,'+(-light)+')';ctx.fillRect(ox+x,oy+wave,strip+1,dh)}
+ctx.globalAlpha=.5;
+for(let x=0;x<dw;x+=strip){const p=x/dw,wave=Math.sin(p*7-t/620)*18*devicePixelRatio*Math.sin(p*Math.PI),light=Math.sin(p*7-t/620+1.1)*.16;ctx.drawImage(img,x/scale,0,strip/scale,img.naturalHeight,ox+x,oy+wave,strip+1,dh);ctx.globalAlpha=1;ctx.fillStyle=light>0?'rgba(255,255,255,'+light+')':'rgba(0,20,50,'+(-light)+')';ctx.fillRect(ox+x,oy+wave,strip+1,dh);ctx.globalAlpha=.5}
+ctx.globalAlpha=1;
 }
 requestAnimationFrame(draw)}
 requestAnimationFrame(draw);
