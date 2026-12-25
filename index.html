@@ -33,7 +33,17 @@ dialog .btn{display:inline-block;padding:10px 18px;border:0;border-radius:10px;b
 dialog .btn.ghost{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.5)}
 dialog .btn:hover{filter:brightness(1.12)}
 dialog .close{position:absolute;top:8px;right:12px;background:none;border:0;color:#fff;font-size:22px;cursor:pointer;line-height:1}
-@media(max-width:560px){header{align-items:flex-start}.brand img{height:38px}nav{font-size:14px;padding-top:10px}}
+#aboutDialog{width:min(860px,94vw);max-height:88dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;text-align:left;padding:clamp(22px,4vw,42px);line-height:1.65;font-size:16px;background:rgba(4,25,48,.88);border-radius:20px;scrollbar-width:thin}
+#aboutDialog .close{position:sticky;top:0;float:right;z-index:2;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.45);display:grid;place-items:center;margin:-8px -10px 8px 12px}
+#aboutDialog h2{font-size:clamp(24px,4vw,32px);margin:34px 0 12px;line-height:1.25;color:#fff}
+#aboutDialog h2:first-of-type{margin-top:0}
+#aboutDialog h3{font-size:20px;margin:24px 0 8px;color:#fff}
+#aboutDialog p{margin:0 0 14px;color:#e2e8f0}
+#aboutDialog ol,#aboutDialog ul{margin:0 0 16px;padding-left:24px;color:#e2e8f0}
+#aboutDialog li{margin:0 0 9px}
+#aboutDialog .btn{margin:6px 0 10px}
+#aboutDialog a{color:#7dd3fc}
+@media(max-width:560px){header{align-items:flex-start}.brand img{height:38px}nav{font-size:14px;padding-top:10px}#aboutDialog{width:94vw;max-height:90dvh;padding:22px 20px;font-size:15px}}
 </style>
 </head>
 <body>
@@ -43,12 +53,61 @@ dialog .close{position:absolute;top:8px;right:12px;background:none;border:0;colo
 <div class="shade"></div>
 <header>
 <a class="brand" href="#" aria-label="CrewEverest"><img src="creweverest-logo.png" alt="CrewEverest"></a>
-<nav><a href="#about">About Us</a><button type="button" id="contactBtn">Contact Us</button></nav>
+<nav><button type="button" id="aboutBtn">About Us</button><button type="button" id="contactBtn">Contact Us</button></nav>
 </header>
 <main id="about">
 <h1>Coming Soon</h1>
 </main>
 <footer>© 2026 CrewEverest</footer>
+<dialog id="aboutDialog" aria-labelledby="aboutTitle">
+<button type="button" class="close" id="aboutClose" aria-label="Close">×</button>
+<h2 id="aboutTitle">Who We Are</h2>
+<p>CrewEverest specializes in talent acquisition, built on one question: who tests your candidates before you meet them?</p>
+<p>CVs are polished. Skills are claimed. We verify them. An industry expert in the exact field of the role — approved by your company — tests each candidate and interviews them on record, with the candidate's consent. You receive a shortlist backed by evidence, not a pile of CVs.</p>
+<p>We reversed the equation: we test the candidate first, then bring them to you.</p>
+<p>We verify the skill. You lead the decision.</p>
+<h2>How It Works</h2>
+<ol>
+<li>Post your role privately inside your CrewEverest account.</li>
+<li>Your CrewEverest AI agent nominates vetted industry experts in the exact field of the role. You approve the expert.</li>
+<li>The expert sources and shortlists candidates. They take an AI test, and those who pass record a video interview with the expert. Interviews are recorded only with the candidate's consent.</li>
+<li>You receive a complete evidence file: test results, recorded interview summary, and expert notes.</li>
+<li>You decide.</li>
+</ol>
+<button type="button" class="btn about-contact-btn">Request your company account</button>
+<h2>How Our Experts Are Verified</h2>
+<p>No expert tests your candidates on our word alone. Every expert is verified before they join: proven experience in their specialty, credentials checked, and a specialist test they must pass themselves.</p>
+<p>When your agent nominates an expert, you see their file first: specialty, years of experience, and verification result. Nothing starts until you approve them.</p>
+<h2>Three Doors, One Mountain</h2>
+<h3>For Companies</h3>
+<p>Hire on evidence. Approve your expert and receive tested candidates with a complete evidence file.</p>
+<button type="button" class="btn about-contact-btn">Request your company account</button>
+<h3>For Experts</h3>
+<p>Put your expertise to work. Test and interview candidates in your specialty.</p>
+<button type="button" class="btn about-contact-btn">Register as an expert</button>
+<h3>For Candidates</h3>
+<p>Verify your skills with an AI test, and strengthen your file with an expert interview.</p>
+<button type="button" class="btn about-contact-btn">Register as a candidate</button>
+<h2>Why Choose Us</h2>
+<ul>
+<li>Local presence supported by international experience.</li>
+<li>Every candidate is tested by an industry expert in the same field as the role.</li>
+<li>Every assessment is backed by evidence.</li>
+<li>You approve the expert before any work begins.</li>
+</ul>
+<h2>Our Values</h2>
+<p>Evidence Over Assumptions — We test before we trust.</p>
+<p>Integrity — We keep our promises and protect your interest.</p>
+<p>Customer-Centric — Your success is the measure of ours.</p>
+<h2>Mission</h2>
+<p>To base every hiring decision on verified skill, not on paper.</p>
+<h2>Vision</h2>
+<p>To become the trusted name in verified hiring across the Gulf.</p>
+<h2>Contact Us</h2>
+<p>Ready to interview candidates whose skills are already proven? Let's talk.</p>
+<p>Email: <a href="mailto:farah@creweverest.pro">farah@creweverest.pro</a></p>
+<p>Riyadh, Saudi Arabia</p>
+</dialog>
 <dialog id="contactDialog" aria-labelledby="contactTitle">
 <button type="button" class="close" id="contactClose" aria-label="Close">×</button>
 <h2 id="contactTitle">Contact Us</h2>
@@ -61,6 +120,11 @@ dialog .close{position:absolute;top:8px;right:12px;background:none;border:0;colo
 </dialog>
 <script>
 const dlg=document.getElementById('contactDialog');
+const aboutDlg=document.getElementById('aboutDialog');
+document.getElementById('aboutBtn').addEventListener('click',()=>{aboutDlg.scrollTop=0;aboutDlg.showModal()});
+document.getElementById('aboutClose').addEventListener('click',()=>aboutDlg.close());
+aboutDlg.addEventListener('click',e=>{if(e.target===aboutDlg)aboutDlg.close()});
+document.querySelectorAll('.about-contact-btn').forEach(btn=>btn.addEventListener('click',()=>{aboutDlg.close();dlg.showModal()}));
 document.getElementById('contactBtn').addEventListener('click',()=>dlg.showModal());
 document.getElementById('contactClose').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
